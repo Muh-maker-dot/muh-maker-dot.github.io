@@ -1,0 +1,1259 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBill | Water Billing Management</title>
+    <script>
+    // Protect the AquaBill dashboard
+    if (sessionStorage.getItem("aquaBillLoggedIn") !== "true") {
+        window.location.replace("login.html");
+    }
+</script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-droplet"></i>
+                <h2>AquaBill</h2>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="active" data-page="dashboard">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="#" data-page="customers">
+                    <i class="fas fa-users"></i>
+                    Customers
+                </a>
+
+                <a href="#" data-page="readings">
+                    <i class="fas fa-gauge"></i>
+                    Meter Readings
+                </a>
+
+                <a href="#" data-page="billing">
+                    <i class="fas fa-file-invoice"></i>
+                    Billing
+                </a>
+
+                <a href="#" data-page="payments">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Payments
+                </a>
+
+                <a href="#" data-page="receipts">
+                    <i class="fas fa-receipt"></i>
+                    Receipts
+                </a>
+
+                <a href="#" data-page="reports">
+                    <i class="fas fa-chart-line"></i>
+                    Reports
+                </a>
+
+                <!-- Settings is now inside the navigation -->
+                <a href="#" data-page="settings">
+                    <i class="fas fa-gear"></i>
+                    Settings
+                </a>
+
+                <a href="#" data-page="employees">
+                   <i class="fas fa-users-cog"></i>
+                   <span>Employee Management</span>
+                </a>
+
+                <a href="#" id="logoutButton">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+               </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Welcome to AquaBill Management System</p>
+                </div>
+
+                <div class="admin-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page-section" id="dashboard">
+                <h2>Overview</h2>
+                <p>Manage your water customers, bills and payments.</p>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Total Customers</h3>
+                        <h2 id="totalCustomers">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-file-invoice"></i>
+                        <h3>Total Bills</h3>
+                        <h2>0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Total Payments</h3>
+                        <h2>0 ETB</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Unpaid Bills</h3>
+                        <h2>0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CUSTOMER MANAGEMENT PAGE -->
+            <section class="page-section" id="customers" hidden>
+                <div class="section-header">
+                    <div>
+                        <h2>Customer Management</h2>
+                        <p>Register and manage water customers.</p>
+                    </div>
+
+                    <button class="primary-btn" id="showCustomerForm">
+                        <i class="fas fa-plus"></i>
+                        Add Customer
+                    </button>
+                </div>
+
+                <!-- CUSTOMER FORM -->
+                <div class="customer-form-card" id="customerFormCard" hidden>
+                    <h3 id="formTitle">Register New Customer</h3>
+
+                    <form id="customerForm">
+                        <input type="hidden" id="editCustomerId">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName"
+                                       placeholder="Enter customer name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone"
+                                       placeholder="Enter phone number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address"
+                                       placeholder="Enter customer address" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="meterNumber">Meter Number</label>
+                                <input type="text" id="meterNumber"
+                                       placeholder="Example: WM1001" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerType">Customer Type</label>
+                                <select id="customerType" required>
+                                    <option value="">Select customer type</option>
+                                    <option value="Residential">Residential</option>
+                                    <option value="Commercial">Commercial</option>
+                                    <option value="Industrial">Industrial</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">
+                                <i class="fas fa-save"></i>
+                                Save Customer
+                            </button>
+
+                            <button type="button" class="cancel-btn"
+                                    id="cancelCustomerForm">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- CUSTOMER TABLE -->
+                <div class="customer-table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Registered Customers</h3>
+                            <p>View and manage customer records.</p>
+                        </div>
+
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="customerSearch"
+                                   placeholder="Search customers...">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th>
+                                    <th>Full Name</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Meter Number</th>
+                                    <th>Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="customerTableBody">
+                                <tr>
+                                    <td colspan="7" class="empty-message">
+                                        No customers registered yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="customerCount">0 customers</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- METER READING MANAGEMENT PAGE -->
+            <section class="page-section" id="readings" hidden>
+                <div class="section-header">
+                    <div>
+                        <h2>Meter Reading Management</h2>
+                        <p>Record and monitor customer water consumption.</p>
+                    </div>
+
+                    <button class="primary-btn" id="showReadingForm">
+                        <i class="fas fa-plus"></i>
+                        Add Meter Reading
+                    </button>
+                </div>
+
+                <!-- READING FORM -->
+                <div class="customer-form-card" id="readingFormCard" hidden>
+                    <h3>Record New Meter Reading</h3>
+
+                    <form id="readingForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="readingCustomer">Select Customer</label>
+                                <select id="readingCustomer" required>
+                                    <option value="">Choose customer</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="readingMonth">Billing Month</label>
+                                <input type="month" id="readingMonth" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="previousReading">Previous Reading (m³)</label>
+                                <input type="number" id="previousReading"
+                                       min="0" step="0.01" value="0" required>
+                                <small id="previousReadingHelp">
+                                    Enter the opening meter reading for a new customer.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currentReading">Current Reading (m³)</label>
+                                <input type="number" id="currentReading"
+                                       min="0" step="0.01"
+                                       placeholder="Enter current reading" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="waterConsumption">Water Consumption (m³)</label>
+                                <input type="number" id="waterConsumption"
+                                       value="0" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">
+                                <i class="fas fa-save"></i>
+                                Save Reading
+                            </button>
+
+                            <button type="button" class="cancel-btn"
+                                    id="cancelReadingForm">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- READING HISTORY -->
+                <div class="customer-table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Meter Reading History</h3>
+                            <p>View recorded water consumption.</p>
+                        </div>
+
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="readingSearch"
+                                   placeholder="Search customer or meter...">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Meter Number</th>
+                                    <th>Billing Month</th>
+                                    <th>Previous (m³)</th>
+                                    <th>Current (m³)</th>
+                                    <th>Consumption (m³)</th>
+                                    <th>Recorded Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="readingTableBody">
+                                <tr>
+                                    <td colspan="8" class="empty-message">
+                                        No meter readings recorded yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="readingCount">0 readings</span>
+                    </div>
+                </div>
+            </section>
+                        <!-- BILLING MANAGEMENT PAGE -->
+            <section class="page-section" id="billing" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h2>Water Billing Management</h2>
+                        <p>Generate and manage monthly customer water bills.</p>
+                    </div>
+
+                    <button class="primary-btn" id="showBillForm">
+                        <i class="fas fa-plus"></i>
+                        Generate New Bill
+                    </button>
+                </div>
+
+                <!-- BILLING RATE SETTINGS -->
+                <div class="customer-form-card">
+                    <h3><i class="fas fa-sliders"></i> Water Tariff Settings</h3>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="waterRate">Price per cubic meter (ETB)</label>
+                            <input type="number" id="waterRate"
+                                   min="0.01" step="0.01" value="20">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fixedCharge">Monthly Fixed Charge (ETB)</label>
+                            <input type="number" id="fixedCharge"
+                                   min="0" step="0.01" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="primary-btn" id="saveTariff">
+                            <i class="fas fa-save"></i>
+                            Save Tariff
+                        </button>
+                    </div>
+
+                    <small>
+                        These are demonstration rates. Configure them according
+                        to the actual water provider's approved tariff.
+                    </small>
+                </div>
+
+                <!-- BILL GENERATION FORM -->
+                <div class="customer-form-card" id="billFormCard" hidden>
+                    <h3>Generate Customer Bill</h3>
+
+                    <form id="billForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="billReading">Select Meter Reading</label>
+                                <select id="billReading" required>
+                                    <option value="">Choose meter reading</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="billCustomer">Customer</label>
+                                <input type="text" id="billCustomer"
+                                       readonly placeholder="Automatically selected">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="billConsumption">Consumption (m³)</label>
+                                <input type="number" id="billConsumption"
+                                       readonly placeholder="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="billRate">Rate (ETB/m³)</label>
+                                <input type="number" id="billRate" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="billFixedCharge">Fixed Charge (ETB)</label>
+                                <input type="number" id="billFixedCharge" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="billTotal">Total Bill (ETB)</label>
+                                <input type="number" id="billTotal" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="billDueDate">Payment Due Date</label>
+                                <input type="date" id="billDueDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">
+                                <i class="fas fa-file-invoice"></i>
+                                Generate Bill
+                            </button>
+
+                            <button type="button" class="cancel-btn"
+                                    id="cancelBillForm">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- BILL SUMMARY -->
+                <div class="stats-container billing-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-file-invoice"></i>
+                        <h3>Total Bills</h3>
+                        <h2 id="totalBills">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-coins"></i>
+                        <h3>Total Billed Amount</h3>
+                        <h2 id="totalBilledAmount">0 ETB</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Unpaid Bills</h3>
+                        <h2 id="unpaidBills">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Paid Bills</h3>
+                        <h2 id="paidBills">0</h2>
+                    </div>
+                </div>
+
+                <!-- BILL HISTORY -->
+                <div class="customer-table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Generated Bills</h3>
+                            <p>Monitor customer invoices and payment status.</p>
+                        </div>
+
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="billSearch"
+                                   placeholder="Search bills...">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bill ID</th>
+                                    <th>Customer</th>
+                                    <th>Billing Month</th>
+                                    <th>Consumption</th>
+                                    <th>Rate</th>
+                                    <th>Total (ETB)</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="billTableBody">
+                                <tr>
+                                    <td colspan="8" class="empty-message">
+                                        No bills generated yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="billCount">0 bills</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAYMENT MANAGEMENT PAGE -->
+            <section class="page-section" id="payments" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Payment Management</h2>
+                        <p>Record customer payments and monitor outstanding balances.</p>
+                    </div>
+
+                    <button class="primary-btn" id="showPaymentForm">
+                        <i class="fas fa-plus"></i> Record Payment
+                    </button>
+                </div>
+
+                <!-- PAYMENT STATISTICS -->
+                <div class="stats-grid payment-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div>
+                            <p>Total Payments</p>
+                            <h3 id="totalPayments">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div>
+                            <p>Amount Collected</p>
+                            <h3 id="totalCollected">0.00 ETB</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div>
+                            <p>Outstanding Balance</p>
+                            <h3 id="outstandingBalance">0.00 ETB</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAYMENT FORM -->
+                <div class="form-card" id="paymentFormCard" hidden>
+                    <div class="form-heading">
+                        <div>
+                            <h3>Record Customer Payment</h3>
+                            <p>Enter the payment information below.</p>
+                        </div>
+
+                        <button type="button" class="close-btn"
+                                id="cancelPaymentForm">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <form id="paymentForm">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="paymentBill">Select Bill</label>
+                                <select id="paymentBill" required>
+                                    <option value="">Select an unpaid bill</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentCustomer">Customer Name</label>
+                                <input type="text" id="paymentCustomer" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentBillTotal">Original Bill Amount (ETB)</label>
+                                <input type="number" id="paymentBillTotal" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentPrevious">Previously Paid (ETB)</label>
+                                <input type="number" id="paymentPrevious" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentBalance">Remaining Balance (ETB)</label>
+                                <input type="number" id="paymentBalance" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentAmount">Payment Amount (ETB)</label>
+                                <input type="number" id="paymentAmount"
+                                       min="0.01" step="0.01" required
+                                       placeholder="Enter payment amount">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentMethod">Payment Method</label>
+                                <select id="paymentMethod" required>
+                                    <option value="">Select payment method</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Mobile Money">Mobile Money</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="transactionReference">
+                                    Transaction Reference
+                                </label>
+                                <input type="text" id="transactionReference"
+                                       placeholder="Optional transaction reference">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentDate">Payment Date</label>
+                                <input type="date" id="paymentDate" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="paymentNotes">Notes (Optional)</label>
+                                <textarea id="paymentNotes"
+                                          placeholder="Additional payment information"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">
+                                <i class="fas fa-save"></i> Save Payment
+                            </button>
+
+                            <button type="button" class="secondary-btn"
+                                    id="cancelPaymentFormBottom">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PAYMENT HISTORY -->
+                <div class="table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Payment History</h3>
+                            <p>View and search recorded customer payments.</p>
+                        </div>
+
+                        <input type="search" id="paymentSearch"
+                               placeholder="Search payments...">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Customer</th>
+                                    <th>Bill ID</th>
+                                    <th>Amount (ETB)</th>
+                                    <th>Method</th>
+                                    <th>Payment Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="paymentTableBody">
+                                <tr>
+                                    <td colspan="7">No payments recorded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="table-count" id="paymentCount">0 payments</p>
+                </div>
+            </section>
+
+                        <!-- STEP 7: RECEIPT MANAGEMENT -->
+            <section class="page-section" id="receipts" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Receipt Management</h2>
+                        <p>Generate, view, search and print customer payment receipts.</p>
+                    </div>
+                </div>
+
+                <!-- RECEIPT STATISTICS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div>
+                            <p>Total Receipts</p>
+                            <h3 id="totalReceipts">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div>
+                            <p>Total Receipted Amount</p>
+                            <h3 id="totalReceiptedAmount">0.00 ETB</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECEIPT SEARCH -->
+                <div class="table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Payment Receipts</h3>
+                            <p>View and print receipts for recorded payments.</p>
+                        </div>
+
+                        <input type="search" id="receiptSearch"
+                               placeholder="Search receipt or customer...">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Receipt Number</th>
+                                    <th>Customer</th>
+                                    <th>Bill ID</th>
+                                    <th>Payment Amount</th>
+                                    <th>Payment Method</th>
+                                    <th>Payment Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="receiptTableBody">
+                                <tr>
+                                    <td colspan="7">No receipts available yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="table-count" id="receiptCount">0 receipts</p>
+                </div>
+
+                <!-- RECEIPT PREVIEW -->
+                <div class="receipt-preview-card" id="receiptPreviewCard" hidden>
+                    <div class="receipt-preview-heading">
+                        <h3>Receipt Preview</h3>
+
+                        <button type="button" class="secondary-btn"
+                                id="closeReceiptPreview">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+
+                    <div id="receiptPrintArea" class="receipt-paper">
+                        <div class="receipt-header">
+                            <h2>AQUABILL</h2>
+                            <p>Water Billing Management System</p>
+                            <h3>PAYMENT RECEIPT</h3>
+                        </div>
+
+                        <div class="receipt-details">
+                            <div>
+                                <span>Receipt Number:</span>
+                                <strong id="previewReceiptNumber">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Payment Date:</span>
+                                <strong id="previewPaymentDate">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Customer Name:</span>
+                                <strong id="previewCustomerName">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Bill Number:</span>
+                                <strong id="previewBillNumber">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Payment Method:</span>
+                                <strong id="previewPaymentMethod">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Transaction Reference:</span>
+                                <strong id="previewTransactionReference">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="receipt-amount">
+                            <p>Amount Received</p>
+                            <h2 id="previewPaymentAmount">0.00 ETB</h2>
+                        </div>
+
+                        <div class="receipt-footer">
+                            <p>Thank you for your payment!</p>
+                            <small>Computer-generated payment receipt.</small>
+                        </div>
+                    </div>
+
+                    <div class="receipt-actions">
+                        <button type="button" class="primary-btn"
+                                id="printReceipt">
+                            <i class="fas fa-print"></i> Print Receipt
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 8: REPORTS AND ANALYTICS -->
+            <section class="page-section" id="reports" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Reports and Analytics</h2>
+                        <p>Monitor water consumption, billing, payments and revenue.</p>
+                    </div>
+
+                    <button class="primary-btn" id="printReports">
+                        <i class="fas fa-print"></i> Print Reports
+                    </button>
+                </div>
+
+                <!-- REPORT FILTERS -->
+                <div class="form-card report-filter-card">
+                    <h3>Report Filters</h3>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="reportStartDate">Start Date</label>
+                            <input type="date" id="reportStartDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportEndDate">End Date</label>
+                            <input type="date" id="reportEndDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType">
+                                <option value="all">All Reports</option>
+                                <option value="payments">Payment Reports</option>
+                                <option value="bills">Billing Reports</option>
+                                <option value="readings">Consumption Reports</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group report-filter-button">
+                            <button type="button" class="primary-btn"
+                                    id="generateReports">
+                                <i class="fas fa-chart-bar"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORT STATISTICS -->
+                <div class="stats-grid report-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <p>Total Customers</p>
+                            <h3 id="reportCustomers">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div>
+                            <p>Total Collected</p>
+                            <h3 id="reportCollected">0.00 ETB</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <p>Total Billed</p>
+                            <h3 id="reportBilled">0.00 ETB</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div>
+                            <p>Water Consumed</p>
+                            <h3 id="reportConsumption">0 m³</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORT SUMMARY -->
+                <div class="reports-grid">
+                    <div class="table-card report-summary-card">
+                        <h3>Payment Summary</h3>
+
+                        <div class="report-summary-row">
+                            <span>Total Payments</span>
+                            <strong id="reportPaymentCount">0</strong>
+                        </div>
+
+                        <div class="report-summary-row">
+                            <span>Paid Bills</span>
+                            <strong id="reportPaidBills">0</strong>
+                        </div>
+
+                        <div class="report-summary-row">
+                            <span>Unpaid Bills</span>
+                            <strong id="reportUnpaidBills">0</strong>
+                        </div>
+
+                        <div class="report-summary-row">
+                            <span>Outstanding Balance</span>
+                            <strong id="reportOutstanding">0.00 ETB</strong>
+                        </div>
+                    </div>
+
+                    <div class="table-card report-summary-card">
+                        <h3>Consumption Summary</h3>
+
+                        <div class="report-summary-row">
+                            <span>Total Meter Readings</span>
+                            <strong id="reportReadingCount">0</strong>
+                        </div>
+
+                        <div class="report-summary-row">
+                            <span>Average Consumption</span>
+                            <strong id="reportAverageConsumption">0 m³</strong>
+                        </div>
+
+                        <div class="report-summary-row">
+                            <span>Highest Consumption</span>
+                            <strong id="reportHighestConsumption">0 m³</strong>
+                        </div>
+
+                        <div class="report-summary-row">
+                            <span>Lowest Consumption</span>
+                            <strong id="reportLowestConsumption">0 m³</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAYMENT COLLECTION REPORT -->
+                <div class="table-card report-table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Payment Collection Report</h3>
+                            <p>Payment collections within the selected date range.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Payment Date</th>
+                                    <th>Customer</th>
+                                    <th>Payment ID</th>
+                                    <th>Method</th>
+                                    <th>Amount (ETB)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportPaymentTable">
+                                <tr>
+                                    <td colspan="5">No payment data available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- BILLING REPORT -->
+                <div class="table-card report-table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Billing Report</h3>
+                            <p>Generated bills and their current payment status.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bill ID</th>
+                                    <th>Customer</th>
+                                    <th>Billing Month</th>
+                                    <th>Total (ETB)</th>
+                                    <th>Status</th>
+                                    <th>Balance (ETB)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportBillTable">
+                                <tr>
+                                    <td colspan="6">No billing data available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CONSUMPTION REPORT -->
+                <div class="table-card report-table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Water Consumption Report</h3>
+                            <p>Customer water usage based on recorded meter readings.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Meter Number</th>
+                                    <th>Month</th>
+                                    <th>Previous Reading</th>
+                                    <th>Current Reading</th>
+                                    <th>Consumption (m³)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportReadingTable">
+                                <tr>
+                                    <td colspan="6">No reading data available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+                        <!-- STEP 9: SETTINGS PAGE -->
+            <section class="page-section" id="settings" hidden>
+
+                <div class="section-heading">
+                    <h2>System Settings</h2>
+                    <p>Manage your water office information and system data.</p>
+                </div>
+
+                <div class="form-card settings-card">
+                    <h3>Water Office Information</h3>
+
+                    <form id="officeSettingsForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="officeName">Office Name</label>
+                                <input type="text" id="officeName"
+                                       placeholder="Enter office name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="officePhone">Phone Number</label>
+                                <input type="tel" id="officePhone"
+                                       placeholder="Enter phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="officeEmail">Email Address</label>
+                                <input type="email" id="officeEmail"
+                                       placeholder="Enter email address">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="officeCurrency">Currency</label>
+                                <select id="officeCurrency">
+                                    <option value="ETB">Ethiopian Birr (ETB)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="officeAddress">Office Address</label>
+                                <textarea id="officeAddress" rows="3"
+                                          placeholder="Enter office address"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+
+                        <p id="settingsMessage"></p>
+                    </form>
+                </div>
+
+                <div class="form-card settings-card">
+                    <h3>Data Backup and Restore</h3>
+                    <p>Protect your AquaBill records by downloading a backup.</p>
+
+                    <div class="form-actions">
+                        <button type="button" class="primary-btn"
+                                id="downloadBackup">
+                            <i class="fas fa-download"></i>
+                            Download Backup
+                        </button>
+
+                        <button type="button" class="secondary-btn"
+                                id="restoreBackupButton">
+                            <i class="fas fa-upload"></i>
+                            Restore Backup
+                        </button>
+
+                        <input type="file" id="restoreBackupFile"
+                               accept=".json,application/json" hidden>
+                    </div>
+
+                    <p id="backupMessage"></p>
+                </div>
+            </section>
+
+
+<!-- Employee Management Section -->
+<section class="page-section" id="employees" hidden>
+
+    <div class="section-heading">
+        <h2>Employee Management</h2>
+        <p>Manage AquaBill office employee accounts.</p>
+    </div>
+
+    <div class="form-card">
+
+        <h3>Create Employee Account</h3>
+
+        <form id="employeeForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="employeeName">Full Name</label>
+                    <input type="text" id="employeeName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeUsername">Username</label>
+                    <input type="text" id="employeeUsername" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeEmail">Email Address</label>
+                    <input type="email" id="employeeEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeePassword">Password</label>
+                    <input type="password" id="employeePassword"
+                           minlength="8" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn">
+                    Create Employee Account
+                </button>
+            </div>
+
+        </form>
+
+        <p id="employeeMessage"></p>
+
+    </div>
+
+    <div class="table-card">
+
+        <h3>Registered Employees</h3>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeTableBody">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
+
+

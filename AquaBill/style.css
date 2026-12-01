@@ -1,0 +1,1059 @@
+
+/* =================================
+   AQUABILL WATER BILLING SYSTEM
+   Main Stylesheet
+================================= */
+
+/* 1. Global Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+    color: #263445;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* 2. Sidebar */
+
+.sidebar {
+    width: 255px;
+    background: #102b46;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 50px;
+}
+
+.logo i {
+    font-size: 30px;
+    color: #36b8e9;
+}
+
+.logo h2 {
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #91a6ba;
+    font-weight: bold;
+    padding: 0 12px;
+    margin-bottom: 16px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu a,
+.sidebar-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 13px;
+    border-radius: 9px;
+    color: #c5d2df;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a i,
+.sidebar-bottom a i {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-menu a:hover,
+.sidebar-bottom a:hover {
+    background: #1c4264;
+    color: white;
+}
+
+.sidebar-menu a.active {
+    background: #168bd0;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 130, 210, 0.2);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #29445e;
+    padding-top: 20px;
+}
+
+
+/* 3. Main Content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 35px;
+}
+
+
+/* 4. Topbar */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+    color: #173550;
+    margin-bottom: 6px;
+}
+
+.topbar p {
+    font-size: 13px;
+    color: #8593a3;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-profile i {
+    font-size: 32px;
+    color: #168bd0;
+}
+
+
+/* 5. Dashboard Content */
+
+.dashboard-content > h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+    color: #173550;
+}
+
+.dashboard-content > p {
+    font-size: 14px;
+    color: #8492a3;
+    margin-bottom: 28px;
+}
+
+
+/* 6. Statistics Cards */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px 22px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid #edf1f5;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: #e5f4fc;
+    color: #168bd0;
+    border-radius: 10px;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    color: #7b8a9a;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    color: #173550;
+}
+
+
+/* 7. Responsive Design */
+
+@media (max-width: 1100px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+        padding: 22px 12px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        padding: 17px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 550px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .topbar h2 {
+        font-size: 20px;
+    }
+}
+
+
+/* =================================
+   CUSTOMER MANAGEMENT
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    color: #173550;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.section-header p,
+.table-heading p {
+    color: #8492a3;
+    font-size: 13px;
+}
+
+.primary-btn,
+.cancel-btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #168bd0;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #0872b2;
+}
+
+.cancel-btn {
+    background: #edf1f5;
+    color: #435468;
+}
+
+.cancel-btn:hover {
+    background: #dce4ec;
+}
+
+
+/* Customer Form */
+
+.customer-form-card,
+.customer-table-card {
+    background: white;
+    border: 1px solid #edf1f5;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.customer-form-card h3,
+.table-heading h3 {
+    color: #173550;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #435468;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #168bd0;
+    box-shadow: 0 0 0 3px rgba(22,139,208,0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* Customer Table */
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.table-heading h3 {
+    margin-bottom: 7px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    padding: 10px 13px;
+    color: #8492a3;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    width: 190px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+thead {
+    background: #f4f7fb;
+}
+
+th {
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 12px;
+    color: #65778a;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 13px;
+    color: #435468;
+}
+
+tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #8492a3;
+}
+
+.table-footer {
+    padding-top: 18px;
+    color: #8492a3;
+    font-size: 13px;
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 6px;
+    margin-right: 5px;
+}
+
+.edit-btn {
+    color: #168bd0;
+}
+
+.delete-btn {
+    color: #e34d59;
+}
+
+.placeholder-page {
+    background: white;
+    padding: 60px 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.placeholder-page i {
+    font-size: 40px;
+    color: #168bd0;
+    margin-bottom: 18px;
+}
+
+.placeholder-page h2 {
+    margin-bottom: 10px;
+}
+
+.placeholder-page p {
+    color: #8492a3;
+}
+
+
+/* Mobile Layout */
+
+@media (max-width: 700px) {
+    .section-header,
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .customer-form-card,
+    .customer-table-card {
+        padding: 17px;
+    }
+}
+
+
+/* =================================
+   METER READING MANAGEMENT
+================================= */
+
+.form-group small {
+    color: #8492a3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#waterConsumption {
+    background: #eaf5fc;
+    color: #0872b2;
+    font-weight: bold;
+}
+
+#previousReading:read-only {
+    background: #f0f4f8;
+    cursor: not-allowed;
+}
+
+#readingTableBody td {
+    white-space: nowrap;
+}
+
+.reading-consumption {
+    color: #0872b2;
+    font-weight: 700;
+}
+
+.reading-delete-btn {
+    color: #e34d59;
+    background: transparent;
+    border: none;
+    padding: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+
+/* =================================
+   AQUABILL - BILLING MANAGEMENT
+================================= */
+
+.billing-stats {
+    margin: 25px 0;
+}
+
+.billing-stats .stat-card h2 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.customer-form-card small {
+    display: block;
+    color: #8492a3;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+#billCustomer,
+#billConsumption,
+#billRate,
+#billFixedCharge,
+#billTotal {
+    background: #f0f4f8;
+    color: #173550;
+}
+
+#billTotal {
+    color: #0872b2;
+    font-weight: 700;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-unpaid {
+    background: #fff0e0;
+    color: #c27617;
+}
+
+.status-paid {
+    background: #e4f7ec;
+    color: #20834b;
+}
+
+.status-overdue {
+    background: #ffe7e7;
+    color: #c52e38;
+}
+
+@media (max-width: 700px) {
+    .billing-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   STEP 6: PAYMENT MANAGEMENT STYLING
+===================================== */
+
+.payment-stats {
+    margin-bottom: 25px;
+}
+
+.payment-stats .stat-card {
+    min-width: 0;
+}
+
+#paymentFormCard {
+    margin-bottom: 25px;
+}
+
+#paymentForm textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+#paymentForm textarea:focus {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}
+
+#paymentForm input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+#paymentForm input,
+#paymentForm select {
+    width: 100%;
+}
+
+#paymentSearch {
+    padding: 11px 14px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    outline: none;
+    min-width: 220px;
+}
+
+#paymentSearch:focus {
+    border-color: #1d4ed8;
+}
+
+.payment-amount {
+    font-weight: 700;
+    color: #15803d;
+}
+
+.payment-method {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .payment-stats {
+        grid-template-columns: 1fr;
+    }
+
+    #paymentSearch {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* =====================================
+   STEP 7: RECEIPT MANAGEMENT STYLING
+===================================== */
+
+.receipt-preview-card {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.receipt-preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.receipt-paper {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+.receipt-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed #cbd5e1;
+}
+
+.receipt-header h2 {
+    color: #173b6c;
+    font-size: 28px;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.receipt-header h3 {
+    margin-top: 20px;
+    color: #1e293b;
+    letter-spacing: 1px;
+}
+
+.receipt-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 25px 0;
+}
+
+.receipt-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.receipt-details span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.receipt-details strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.receipt-amount {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 22px;
+    text-align: center;
+}
+
+.receipt-amount p {
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.receipt-amount h2 {
+    color: #15803d;
+    font-size: 28px;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #cbd5e1;
+}
+
+.receipt-footer p {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.receipt-footer small {
+    color: #64748b;
+}
+
+.receipt-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.receipt-preview-card .receipt-paper {
+    box-shadow: none;
+}
+
+#receiptSearch {
+    padding: 11px 14px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    outline: none;
+    min-width: 220px;
+}
+
+#receiptSearch:focus {
+    border-color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    .receipt-paper {
+        padding: 18px;
+    }
+
+    .receipt-details {
+        grid-template-columns: 1fr;
+    }
+
+    #receiptSearch {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .receipt-preview-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Printable receipt */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #receiptPrintArea,
+    #receiptPrintArea * {
+        visibility: visible;
+    }
+
+    #receiptPrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 25px;
+        border: none;
+        box-shadow: none;
+    }
+
+    .receipt-actions,
+    .receipt-preview-heading {
+        display: none !important;
+    }
+
+}
+
+
+/* =====================================
+   STEP 8: REPORTS AND ANALYTICS STYLING
+===================================== */
+
+.report-filter-card {
+    margin-bottom: 25px;
+}
+
+.report-filter-card h3 {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+.report-filter-button {
+    display: flex;
+    align-items: flex-end;
+}
+
+.report-filter-button button {
+    width: 100%;
+}
+
+.report-stats {
+    margin-bottom: 25px;
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.report-summary-card h3 {
+    margin-bottom: 18px;
+    color: #1e293b;
+}
+
+.report-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.report-summary-row:last-child {
+    border-bottom: none;
+}
+
+.report-summary-row span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.report-summary-row strong {
+    color: #173b6c;
+    font-size: 14px;
+    text-align: right;
+}
+
+.report-table-card {
+    margin-bottom: 25px;
+}
+
+.report-table-card .table-heading {
+    margin-bottom: 15px;
+}
+
+.report-table-card table {
+    width: 100%;
+}
+
+.report-table-card th {
+    white-space: nowrap;
+}
+
+.report-table-card td {
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .report-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .report-filter-button {
+        align-items: stretch;
+    }
+}
+
+/* Printable reports */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #reports,
+    #reports * {
+        visibility: visible;
+    }
+
+    #reports {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    #reports button {
+        display: none !important;
+    }
+
+    #reports input,
+    #reports select {
+        border: none;
+        box-shadow: none;
+    }
+
+    .report-filter-card {
+        display: none !important;
+    }
+
+    .report-table-card {
+        break-inside: avoid;
+    }
+
+}
