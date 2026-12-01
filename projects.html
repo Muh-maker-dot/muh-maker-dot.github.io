@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Projects | Muhammedsiraj Seid</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .projects-page {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 110px 0 70px;
+        }
+
+        .projects-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .projects-header h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            margin: 15px 0;
+        }
+
+        .projects-header h1 span {
+            color: #a855f7;
+        }
+
+        .projects-header p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-item {
+            background: linear-gradient(145deg, #171725, #0e0e18);
+            border: 1px solid rgba(168, 85, 247, .2);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .project-item:hover {
+            transform: translateY(-7px);
+            border-color: #a855f7;
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content small {
+            color: #c084fc;
+            letter-spacing: 2px;
+        }
+
+        .project-content h2 {
+            margin: 12px 0;
+        }
+
+        .project-content p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .project-content a {
+            display: inline-block;
+            color: #c084fc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .project-content a:hover {
+            color: white;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-tech span {
+            background: rgba(168, 85, 247, .12);
+            color: #d8b4fe;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .projects-back {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .projects-back a {
+            color: #c084fc;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            .project-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="projects-page">
+
+        <header class="projects-header">
+
+            <p>MY DEVELOPMENT PORTFOLIO</p>
+
+            <h1>My <span>Projects</span></h1>
+
+            <p>
+                Explore the academic and personal projects
+                I have developed while learning programming,
+                software development, and technology.
+            </p>
+
+        </header>
+
+
+        <section class="project-list">
+
+            <!-- AQUABILL -->
+
+            <article class="project-item">
+
+                <img src="images/aquabill-dashboard.png"
+                     alt="AquaBill application dashboard">
+
+                <div class="project-content">
+
+                    <small>WATER BILLING MANAGEMENT</small>
+
+                    <h2>AquaBill</h2>
+
+                    <p>
+                        A water billing management application
+                        for managing customer records, calculating
+                        water bills, generating bills, and maintaining
+                        billing history.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>localStorage</span>
+                    </div>
+
+                    <a href="water-system.html">
+                        Explore AquaBill →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- FARMCONNECT -->
+
+            <article class="project-item">
+
+                <img src="images/farmconnect.jfif"
+                     alt="FarmConnect Ethiopia project">
+
+                <div class="project-content">
+
+                    <small>AGRICULTURAL WEB APPLICATION</small>
+
+                    <h2>FarmConnect Ethiopia</h2>
+
+                    <p>
+                        A marketplace project designed to connect
+                        farmers and buyers through product listings,
+                        searching, and marketplace functionality.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Java Learning</span>
+                    </div>
+
+                    <a href="farmconnect.html">
+                        Explore FarmConnect →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- GEBETA GAME -->
+
+            <article class="project-item">
+
+                <img src="images/gebeta.jpg.jfif"
+                     alt="Gebeta Game project">
+
+                <div class="project-content">
+
+                    <small>GAME DEVELOPMENT</small>
+
+                    <h2>Gebeta Game</h2>
+
+                    <p>
+                        A traditional Ethiopian board game
+                        programming project focused on game
+                        logic, data structures, and algorithms.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>Java</span>
+                        <span>Data Structures</span>
+                        <span>Algorithms</span>
+                    </div>
+
+                    <a href="gebeta.html">
+                        Explore Gebeta Game →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <div class="projects-back">
+
+            <a href="index.html">
+                ← Return to My Main Portfolio
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

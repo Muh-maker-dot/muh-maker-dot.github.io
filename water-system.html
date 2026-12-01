@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="AquaBill - Water Billing Management System developed by Muhammedsiraj Seid.">
+
+    <title>AquaBill | Water Billing Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .aqua-page {
+            max-width: 1150px;
+            width: 90%;
+            margin: auto;
+            padding: 110px 0 70px;
+        }
+
+        .aqua-hero {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .aqua-label {
+            color: #c084fc;
+            letter-spacing: 3px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .aqua-hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            margin-bottom: 15px;
+        }
+
+        .aqua-hero h1 span {
+            color: #a855f7;
+        }
+
+        .aqua-hero p {
+            color: #aaa;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: 0 auto 25px;
+        }
+
+        .aqua-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .aqua-section {
+            margin-top: 65px;
+        }
+
+        .aqua-section h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .aqua-section h2 span {
+            color: #a855f7;
+        }
+
+        .aqua-section > p {
+            color: #aaa;
+            line-height: 1.9;
+        }
+
+        .aqua-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .aqua-card {
+            background: linear-gradient(145deg, #171725, #0e0e18);
+            border: 1px solid rgba(168, 85, 247, .2);
+            border-radius: 16px;
+            padding: 25px;
+            transition: .3s;
+        }
+
+        .aqua-card:hover {
+            transform: translateY(-5px);
+            border-color: #a855f7;
+        }
+
+        .aqua-card .aqua-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .aqua-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .aqua-card p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .aqua-screenshot {
+            margin-top: 25px;
+            border: 1px solid rgba(168, 85, 247, .3);
+            border-radius: 18px;
+            overflow: hidden;
+            background: #11111d;
+        }
+
+        .aqua-screenshot img {
+            width: 100%;
+            display: block;
+        }
+
+        .aqua-screenshot p {
+            color: #aaa;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .aqua-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .aqua-tech span {
+            background: rgba(168, 85, 247, .12);
+            border: 1px solid rgba(168, 85, 247, .3);
+            color: #d8b4fe;
+            padding: 10px 18px;
+            border-radius: 30px;
+        }
+
+        .aqua-workflow {
+            margin-top: 20px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .aqua-step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 20px;
+            background: #11111d;
+            border-radius: 12px;
+            border: 1px solid rgba(168, 85, 247, .15);
+        }
+
+        .aqua-step-number {
+            color: #c084fc;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .aqua-step p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        .aqua-note {
+            background: rgba(168, 85, 247, .08);
+            border-left: 4px solid #a855f7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            color: #bbb;
+            line-height: 1.8;
+        }
+
+        .aqua-bottom {
+            text-align: center;
+            margin-top: 70px;
+            padding: 35px 20px;
+            background: #11111d;
+            border-radius: 18px;
+        }
+
+        .aqua-bottom p {
+            color: #aaa;
+            margin: 15px 0 25px;
+        }
+
+        @media(max-width: 700px) {
+            .aqua-card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .aqua-section h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="aqua-page">
+
+        <!-- PROJECT INTRODUCTION -->
+
+        <header class="aqua-hero">
+
+            <p class="aqua-label">MY PROJECT / WATER MANAGEMENT</p>
+
+            <h1><span>Aqua</span>Bill</h1>
+
+            <h2>Water Billing Management System</h2>
+
+            <p>
+                AquaBill is a water billing management application
+                developed to organize customer information, manage
+                water bills, calculate payments, and maintain billing
+                records using a simple digital system.
+            </p>
+
+            <div class="aqua-buttons">
+
+                <a href="#features" class="primary-button">
+                    Explore Features →
+                </a>
+
+                <a href="index.html" class="secondary-button">
+                    ← Back to Portfolio
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="aqua-section">
+
+            <h2>Project <span>Overview</span></h2>
+
+            <p>
+                Managing water customer information and payment
+                records manually can be difficult and time-consuming.
+                AquaBill was developed as a practical solution to
+                organize customer records and simplify the billing
+                process.
+            </p>
+
+            <p style="margin-top: 15px;">
+                The project demonstrates my ability to apply
+                HTML, CSS, and JavaScript to build an interactive
+                application with data management and calculation
+                functionality.
+            </p>
+
+        </section>
+
+
+        <!-- PROJECT SCREENSHOT -->
+
+        <section class="aqua-section">
+
+            <h2>Application <span>Preview</span></h2>
+
+            <div class="aqua-screenshot">
+
+                <img src="images/aquabill-dashboard.png"
+                     alt="Actual AquaBill application dashboard">
+
+                <p>
+                    AquaBill application preview
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="aqua-section" id="features">
+
+            <h2>Implemented <span>Features</span></h2>
+
+            <div class="aqua-card-grid">
+
+                <div class="aqua-card">
+                    <div class="aqua-icon">👤</div>
+                    <h3>Customer Management</h3>
+                    <p>
+                        Register new customers, edit their information,
+                        search customer records, and delete records.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <div class="aqua-icon">🧮</div>
+                    <h3>Bill Calculation</h3>
+                    <p>
+                        Select a customer, enter the required water
+                        usage information, and calculate bills using
+                        the configured tariff.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <div class="aqua-icon">🧾</div>
+                    <h3>Bill Generation</h3>
+                    <p>
+                        Generate water bills and prevent duplicate
+                        bill generation for the same billing period
+                        according to the application's validation.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <div class="aqua-icon">📚</div>
+                    <h3>Billing History</h3>
+                    <p>
+                        Keep previously generated billing records
+                        available for reviewing and managing.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <div class="aqua-icon">💾</div>
+                    <h3>Data Persistence</h3>
+                    <p>
+                        Use browser localStorage to preserve customer
+                        and billing information between page reloads.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <div class="aqua-icon">🔍</div>
+                    <h3>Search and Validation</h3>
+                    <p>
+                        Search for customer information and validate
+                        input to reduce incorrect or incomplete records.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECHNOLOGIES -->
+
+        <section class="aqua-section">
+
+            <h2>Technologies <span>Used</span></h2>
+
+            <p>
+                AquaBill was developed using frontend web technologies.
+            </p>
+
+            <div class="aqua-tech">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Browser localStorage</span>
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="aqua-section">
+
+            <h2>How the System <span>Works</span></h2>
+
+            <div class="aqua-workflow">
+
+                <div class="aqua-step">
+                    <span class="aqua-step-number">01</span>
+                    <div>
+                        <h3>Customer Registration</h3>
+                        <p>
+                            Add customer information to the system
+                            and save the records.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="aqua-step">
+                    <span class="aqua-step-number">02</span>
+                    <div>
+                        <h3>Customer Management</h3>
+                        <p>
+                            View, search, update, and delete
+                            customer records.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="aqua-step">
+                    <span class="aqua-step-number">03</span>
+                    <div>
+                        <h3>Water Bill Calculation</h3>
+                        <p>
+                            Select a customer, provide the water
+                            usage information, and calculate
+                            the bill based on the tariff.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="aqua-step">
+                    <span class="aqua-step-number">04</span>
+                    <div>
+                        <h3>Bill Generation and History</h3>
+                        <p>
+                            Generate the bill and maintain
+                            its record in the billing history.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DEVELOPMENT INFORMATION -->
+
+        <section class="aqua-section">
+
+            <h2>What I Learned <span>Building AquaBill</span></h2>
+
+            <div class="aqua-card-grid">
+
+                <div class="aqua-card">
+                    <h3>JavaScript Programming</h3>
+                    <p>
+                        Using JavaScript functions, events,
+                        conditions, and application logic.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <h3>Data Management</h3>
+                    <p>
+                        Managing records and storing application
+                        data using browser localStorage.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <h3>Interface Design</h3>
+                    <p>
+                        Designing application pages with HTML
+                        and CSS.
+                    </p>
+                </div>
+
+                <div class="aqua-card">
+                    <h3>Validation and Testing</h3>
+                    <p>
+                        Testing user inputs, calculations,
+                        and application functionality.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="aqua-note">
+                <strong>Technical note:</strong>
+                AquaBill currently uses browser localStorage for
+                data persistence. This is a frontend project
+                demonstration, not a production banking or
+                centralized water billing system.
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <section class="aqua-bottom">
+
+            <h2>Thank you for exploring <span>AquaBill!</span></h2>
+
+            <p>
+                This project is part of my journey toward becoming
+                a professional software developer.
+            </p>
+
+            <a href="index.html" class="primary-button">
+                Return to My Portfolio →
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
